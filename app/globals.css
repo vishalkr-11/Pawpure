@@ -1,0 +1,291 @@
+/* ─────────────────────────────────────────────────────────────────────────── */
+/* PAWPURE — Global Styles                                                     */
+/* ─────────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS custom properties (shadcn + PAWPURE brand) ──────────────────────── */
+@layer base {
+  :root {
+    /* shadcn required HSL tokens — Light mode */
+    --background:         0 0% 100%;
+    --foreground:         222.2 84% 4.9%;
+    --card:               0 0% 100%;
+    --card-foreground:    222.2 84% 4.9%;
+    --popover:            0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    /* Primary  → PAWPURE brand primary #111827 */
+    --primary:            221 39% 11%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Secondary → PAWPURE brand secondary #F9FAFB */
+    --secondary:          210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    /* Accent → PAWPURE brand accent #F97316 */
+    --accent:             25 95% 53%;
+    --accent-foreground:  0 0% 100%;
+
+    --muted:              210 40% 96.1%;
+    --muted-foreground:   215.4 16.3% 46.9%;
+    --destructive:        0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border:             214.3 31.8% 91.4%;
+    --input:              214.3 31.8% 91.4%;
+    --ring:               221 39% 11%;
+
+    /* Border radius base value (shadcn) */
+    --radius: 0.5rem;
+
+    /* Font variables — loaded from Google Fonts above */
+    --font-inter:   "Inter", system-ui, sans-serif;
+    --font-poppins: "Poppins", system-ui, sans-serif;
+  }
+
+  .dark {
+    --background:         222.2 84% 4.9%;
+    --foreground:         210 40% 98%;
+    --card:               222.2 84% 4.9%;
+    --card-foreground:    210 40% 98%;
+    --popover:            222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary:            210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary:          217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --accent:             25 95% 53%;
+    --accent-foreground:  0 0% 100%;
+    --muted:              217.2 32.6% 17.5%;
+    --muted-foreground:   215 20.2% 65.1%;
+    --destructive:        0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border:             217.2 32.6% 17.5%;
+    --input:              217.2 32.6% 17.5%;
+    --ring:               212.7 26.8% 83.9%;
+  }
+}
+
+/* ── Base element styles ─────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* Headings use Poppins */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-poppins);
+    @apply font-semibold tracking-tight text-foreground;
+  }
+
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl leading-tight; }
+  h2 { @apply text-3xl md:text-4xl leading-tight; }
+  h3 { @apply text-2xl md:text-3xl; }
+  h4 { @apply text-xl md:text-2xl; }
+  h5 { @apply text-lg md:text-xl; }
+  h6 { @apply text-base md:text-lg; }
+
+  p {
+    @apply leading-relaxed;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  img {
+    @apply max-w-full;
+  }
+
+  /* Focus ring — consistent across all focusable elements */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Remove default button styles */
+  button {
+    @apply cursor-pointer;
+  }
+
+  /* Smooth scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-secondary;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-brand-accent/20 text-brand-primary;
+  }
+}
+
+/* ── Reusable component utilities ────────────────────────────────────────── */
+@layer components {
+
+  /* ── Containers ── */
+  .section {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+
+  .section-sm {
+    @apply py-10 md:py-14;
+  }
+
+  /* ── Buttons (base classes — use shadcn Button component for variants) ── */
+  .btn-accent {
+    @apply bg-brand-accent text-white hover:bg-brand-accent/90
+           active:bg-brand-accent/80 transition-all duration-200
+           shadow-accent hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  /* ── Cards ── */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-card-lg hover:-translate-y-1;
+  }
+
+  /* ── Product grid ── */
+  .product-grid {
+    @apply grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6;
+  }
+
+  .product-grid-3 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+
+  /* ── Skeleton / shimmer ── */
+  .skeleton {
+    @apply animate-pulse rounded-md bg-muted;
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 0%,
+      hsl(var(--secondary)) 50%,
+      hsl(var(--muted)) 100%
+    );
+    background-size: 700px 100%;
+    @apply animate-shimmer;
+  }
+
+  /* ── Status badges ── */
+  .badge-pending    { @apply bg-warning-light text-warning-dark; }
+  .badge-processing { @apply bg-blue-100 text-blue-800; }
+  .badge-shipped    { @apply bg-purple-100 text-purple-800; }
+  .badge-delivered  { @apply bg-success-light text-success-dark; }
+  .badge-cancelled  { @apply bg-error-light text-error-dark; }
+  .badge-refunded   { @apply bg-gray-100 text-gray-700; }
+
+  /* ── Form fields ── */
+  .form-error {
+    @apply text-destructive text-sm mt-1 flex items-center gap-1;
+  }
+
+  /* ── Admin table ── */
+  .admin-table th {
+    @apply text-xs font-semibold text-muted-foreground uppercase tracking-wider
+           px-4 py-3 text-left bg-secondary border-b border-border;
+  }
+
+  .admin-table td {
+    @apply px-4 py-3 text-sm border-b border-border/50;
+  }
+
+  .admin-table tr:hover td {
+    @apply bg-secondary/50;
+  }
+
+  /* ── Page transitions (used with Framer Motion) ── */
+  .page-enter {
+    @apply opacity-0 translate-y-2;
+  }
+  .page-enter-active {
+    @apply opacity-100 translate-y-0 transition-all duration-300 ease-out;
+  }
+}
+
+/* ── Utility overrides ───────────────────────────────────────────────────── */
+@layer utilities {
+
+  /* Typography helpers */
+  .font-heading  { font-family: var(--font-poppins); }
+  .font-body     { font-family: var(--font-inter); }
+
+  /* Brand color shorthands */
+  .text-accent   { color: #F97316; }
+  .bg-accent     { background-color: #F97316; }
+  .border-accent { border-color: #F97316; }
+
+  /* Gradient text (hero, section headings) */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #111827 0%, #F97316 100%);
+  }
+
+  /* Full-bleed section background helpers */
+  .bg-dots {
+    background-image: radial-gradient(circle, #e5e7eb 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, #f3f4f6 1px, transparent 1px),
+      linear-gradient(to bottom, #f3f4f6 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Aspect ratios for product images */
+  .aspect-product    { aspect-ratio: 4 / 5; }
+  .aspect-card       { aspect-ratio: 3 / 4; }
+  .aspect-hero       { aspect-ratio: 16 / 7; }
+
+  /* Truncate with line clamp */
+  .line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+  .line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .line-clamp-3 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+
+  /* Hide scrollbar but keep scrollability */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Glassmorphism (used in cart drawer overlay) */
+  .glass {
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    background-color: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*":              ["./*"],
+      "@/components/*":  ["./components/*"],
+      "@/app/*":         ["./app/*"],
+      "@/lib/*":         ["./lib/*"],
+      "@/models/*":      ["./models/*"],
+      "@/store/*":       ["./store/*"],
+      "@/hooks/*":       ["./hooks/*"],
+      "@/validators/*":  ["./validators/*"],
+      "@/constants/*":   ["./constants/*"],
+      "@/public/*":      ["./public/*"]
+    },
+    "target": "ES2017",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowJs": true,
+    "checkJs": false,
+    "jsx": "preserve",
+    "strict": false,
+    "noEmit": true,
+    "incremental": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.js",
+    "**/*.jsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
